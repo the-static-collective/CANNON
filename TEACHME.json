@@ -1,0 +1,38 @@
+{
+  "schema": "static.teachme/v1",
+  "repository": "the-static-collective/CANNON",
+  "purpose": "Source-addressed discovery and canon selection remain distinct. Learn the declared capabilities and neighbors of local Git histories.",
+  "useme": "USEME.md",
+  "capabilities": [
+    {
+      "id": "teachme.discover",
+      "summary": "Read committed TEACHME descriptors and follow declared local neighbors",
+      "inputs": [
+        "local-repository-root",
+        "repository-name"
+      ],
+      "outputs": [
+        "capability-atlas"
+      ],
+      "effects": [
+        "read-committed-git-objects"
+      ],
+      "source": "scripts/teachme.cjs",
+      "state": "candidate"
+    }
+  ],
+  "neighbors": [
+    {
+      "repository": "the-static-collective/static-os",
+      "relation": "local habitat consumer"
+    },
+    {
+      "repository": "the-static-collective/static-workbench",
+      "relation": "human-facing capability consumer"
+    },
+    {
+      "repository": "the-static-collective/metaCARP",
+      "relation": "prospective composition consumer"
+    }
+  ]
+}
