@@ -33,6 +33,18 @@
     {
       "repository": "the-static-collective/metaCARP",
       "relation": "prospective composition consumer"
+    },
+    {
+      "repository": "the-static-collective/free-graph",
+      "relation": "prospective provenance traversal"
+    },
+    {
+      "repository": "the-static-collective/fogGlass",
+      "relation": "prospective uncertainty inspection"
+    },
+    {
+      "repository": "the-static-collective/convergent-codec",
+      "relation": "prospective exact compression"
     }
   ]
 }
