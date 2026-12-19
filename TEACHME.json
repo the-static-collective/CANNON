@@ -65,6 +65,10 @@
     {
       "repository": "the-static-collective/story-dna",
       "relation": "branch-local narrative recombination candidate; default descriptor may be absent"
+    },
+    {
+      "repository": "the-static-collective/MOTIF",
+      "relation": "source-pinned branch discovery and inspection; prospective integration"
     }
   ]
 }
