@@ -1,0 +1,151 @@
+{
+  "schema": "static.adventure-source-observation/v1",
+  "date": "2026-12-19",
+  "scope": "selected public source revisions, incomplete",
+  "records": [
+    {
+      "repository": "the-static-collective/MOTIF",
+      "commit": "e99be5b96266c890e4df1c6e5a99e52656bb3c7f",
+      "capability": "branch-source-inspection",
+      "source": [
+        {
+          "path": "motif/branch_garden.py",
+          "blob": "0f9773ad5ca0204ef38a673674cd08a7e281cd2f"
+        },
+        {
+          "path": "motif/branch_source.py",
+          "blob": "969151b9ac82e340278ed72d368e2819b8d57b4e"
+        },
+        {
+          "path": "tests/test_branch_runtime.py",
+          "blob": "5f8ac86ec8241a4598919618352d0d5edc3904ea"
+        }
+      ],
+      "observation": "Existing remote-head discovery and bounded source inspection; fetch changes local Git objects/FETCH_HEAD; no checkout or code execution by inspector.",
+      "status": "source-observed",
+      "behaviorVerified": false,
+      "executionAuthorized": false
+    },
+    {
+      "repository": "the-static-collective/MOTIF",
+      "commit": "586be3530d2b5b4d41f810515f9c457d2a27a371",
+      "ref": "experiment/reciprocal-004-ecosystem-crosswire-20261112",
+      "capability": "public-research-leads",
+      "source": [
+        {
+          "path": "experiments/reciprocal-004/repo-horizon.mjs",
+          "blob": "7253bb3ed87355b60aeeafdb2b3018b349231fb6"
+        },
+        {
+          "path": "experiments/reciprocal-004/test-horizon.mjs",
+          "blob": "9cc62d9c6788d916a3471674e052e972a9eb91bb"
+        },
+        {
+          "path": "experiments/reciprocal-004/ecosystem-crosswire.mjs",
+          "blob": "17b4ca6a686a07fe3ea1497963fea940903b7708"
+        }
+      ],
+      "observation": "Deterministic query-to-repository-name research leads, plus synthetic crosswire export; metadata matching is not evidence of capability.",
+      "status": "source-observed",
+      "behaviorVerified": false,
+      "executionAuthorized": false
+    },
+    {
+      "repository": "the-static-collective/free-graph",
+      "commit": "fce3634baf2ac127695271671e3571ab54a9d92d",
+      "ref": "experiment/relay001-sia-traversal",
+      "capability": "sia-provenance-projection",
+      "source": [
+        {
+          "path": "scripts/relay001_sia.py",
+          "blob": "7ac226549beafcdaf1dca8e88b7ba663a5391ee4"
+        },
+        {
+          "path": "tests/test_relay001_sia.py",
+          "blob": "8cc63eb59e279e50b269fd7d873fc6de886cabd0"
+        }
+      ],
+      "observation": "Bounded local index/vault projection, optional exact-byte verification, historical role sequencing; tamper and non-promotion test source.",
+      "status": "source-observed",
+      "behaviorVerified": false,
+      "executionAuthorized": false
+    },
+    {
+      "repository": "the-static-collective/free-graph",
+      "commit": "76ddfbcde03bc6f464f5d27812a707fa5a0f5c9f",
+      "ref": "experiment/reason-space-002-selectors-lsd",
+      "capability": "inquiry-selection",
+      "source": [
+        {
+          "path": "scripts/inquiry_selector.py",
+          "blob": "f4b764c74eeffcd40f3f5d89afc0e14d45c2f053"
+        },
+        {
+          "path": "scripts/select_motif_next.py",
+          "blob": "f0934e1d59f475f96f88ed3f62e45ffb7547ead4"
+        },
+        {
+          "path": "tests/test_inquiry_selector.py",
+          "blob": "01c6ac4f523f43c37babbab33fe4c3190c8aa3b1"
+        }
+      ],
+      "observation": "Read-only proposal selection over recorded findings, task cut and profile registry; optional local JSON export, no invocation.",
+      "status": "source-observed",
+      "behaviorVerified": false,
+      "executionAuthorized": false
+    },
+    {
+      "repository": "the-static-collective/convergent-codec",
+      "commit": "2b92c93e8cad493465b851f97545d179dea8ca2a",
+      "ref": "research/organism-021",
+      "capability": "ec1-byte-codec",
+      "source": [
+        {
+          "path": "research/embodiment-022/convergent_embodiment/codec.py",
+          "blob": "060a772795ca6e3af9bf40ed5d5c0ee71b71a53d"
+        },
+        {
+          "path": "research/embodiment-022/tests/test_codec.py",
+          "blob": "5acf5caab3e5245b304e08b65fa457c4f86b0343"
+        }
+      ],
+      "observation": "Byte-block codec with exact reconstruction, rolling dictionaries, reversible source normalization, frame size and decompression bounds; roundtrip/corruption/limit test source.",
+      "status": "source-observed",
+      "behaviorVerified": false,
+      "executionAuthorized": false
+    },
+    {
+      "repository": "the-static-collective/convergent-codec",
+      "commit": "2b92c93e8cad493465b851f97545d179dea8ca2a",
+      "ref": "research/organism-021",
+      "capability": "harvest-local-custody",
+      "source": [
+        {
+          "path": "research/harvest-050/harvest.py",
+          "blob": "e8a860f7c69a413463db23baace6df594b39d94a"
+        }
+      ],
+      "observation": "Local capture, peer field, plan, assent, restore functions; writes local outputs and has dependency/authority requirements. Deeper runtime review required.",
+      "status": "source-observed",
+      "behaviorVerified": false,
+      "executionAuthorized": false
+    }
+  ],
+  "unresolved": [
+    {
+      "repository": "the-static-collective/corpus-os",
+      "pull": 34,
+      "observation": "Only .body/surface-v0.json in PR changed paths; not implementation evidence."
+    },
+    {
+      "repository": "the-static-collective/GHoT",
+      "pull": 134,
+      "observation": "Only capability passport JSON in PR changed paths; not proof of executable media or compute capability."
+    },
+    {
+      "repository": "the-static-collective/the-haunted-pol-ish-roids",
+      "pull": 4,
+      "observation": "Only one plan document in PR changed paths; no six-up camera implementation evidenced by that PR."
+    }
+  ]
+}
