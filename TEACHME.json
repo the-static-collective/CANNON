@@ -45,6 +45,26 @@
     {
       "repository": "the-static-collective/convergent-codec",
       "relation": "prospective exact compression"
+    },
+    {
+      "repository": "the-static-collective/LOADOUT",
+      "relation": "prospective capability planning and fences"
+    },
+    {
+      "repository": "the-static-collective/3rdi",
+      "relation": "prospective observer-context projection"
+    },
+    {
+      "repository": "the-static-collective/GOATnote",
+      "relation": "prospective local writing instrument"
+    },
+    {
+      "repository": "the-static-collective/playdeck",
+      "relation": "prospective creative rendering"
+    },
+    {
+      "repository": "the-static-collective/story-dna",
+      "relation": "branch-local narrative recombination candidate; default descriptor may be absent"
     }
   ]
 }
