@@ -24,9 +24,27 @@ function learn(seeds,read,limit=32){
  return {schema:"static.teachme-atlas/v1",nodes,edges,unvisited:queue.filter(x=>!seen.has(x)),canonSelected:false,executionAuthorized:false};
 }
 
+function inspectTree(raw){
+ const inventory={files:0,documentation:0,manifests:[],entryCandidates:[],testCandidates:[],truncated:false};
+ const files=new Map();
+ for(const entry of raw.split("\0")){
+  if(!entry)continue;
+  const m=/^(100644|100755) blob ([0-9a-f]{40,64})\t([\s\S]+)$/.exec(entry);
+  if(!m)continue;
+  const [,mode,blob,path]=m;
+  const docs=/(^|\/)(?:docs?|documentation|notes|witness|receipts)(\/|$)|\.(md|rst|adoc|txt)$/i.test(path);
+  const kind=docs?"documentation":/(^|\/)(?:tests?|__tests__|specimens|fixtures)(\/|$)|(?:^|[./_-])(?:test|spec)(?:[._/-]|$)/i.test(path)?"test-or-fixture":/(^|\/)(?:package\.json|pyproject\.toml|Cargo\.toml|go\.mod|Makefile|Dockerfile|setup\.py|setup\.cfg|deno\.jsonc?|composer\.json)$/i.test(path)?"manifest":/\.(py|[cm]?js|[cm]?ts|tsx|jsx|rs|go|sh|html|c|cpp|java|kt|rb|php|lua|wasm)$/i.test(path)?"source-candidate":"other";
+  const item={path,blob,mode,kind};files.set(path,item);inventory.files++;
+  if(docs)inventory.documentation++;
+  const bucket=kind==="manifest"?inventory.manifests:kind==="test-or-fixture"?inventory.testCandidates:kind==="source-candidate"?inventory.entryCandidates:null;
+  if(bucket){if(bucket.length<100)bucket.push(item);else inventory.truncated=true;}
+ }
+ return {inventory,files};
+}
+
 function localReader(root){
  root=fs.realpathSync(root);
- function git(dir,args){return execFileSync('git',['--no-replace-objects','-C',dir,...args],{timeout:5000,maxBuffer:131072,stdio:['ignore','pipe','pipe'],env:{...process.env,GIT_TERMINAL_PROMPT:'0',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'}});}
+ function git(dir,args,maxBuffer=131072){return execFileSync('git',['--no-replace-objects','-C',dir,...args],{timeout:5000,maxBuffer,stdio:['ignore','pipe','pipe'],env:{...process.env,GIT_TERMINAL_PROMPT:'0',GIT_NO_LAZY_FETCH:'1',GIT_OPTIONAL_LOCKS:'0'}});}
  return repository=>{
   if(!/^the-static-collective\/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(repository))throw Error('Invalid repository address');
   const dir=path.join(root,repository.split('/')[1]);
@@ -38,14 +56,22 @@ function localReader(root){
   if(normalized.toLowerCase()!==repository.toLowerCase())throw Error('Origin does not match declared address');
   const commit=git(dir,['rev-parse','--verify','HEAD^{commit}']).toString().trim();
   if(!/^[a-f0-9]{40,64}$/.test(commit))throw Error('Invalid commit');
-  let size;try{size=Number(git(dir,['cat-file','-s',commit+':TEACHME.json']).toString().trim());}catch{return {status:'missing-or-unreadable-descriptor',commit};}
+  // The committed tree is the first witness; README and TEACHME are claims.
+  let tree,sourceInventory;
+  try{tree=inspectTree(git(dir,['ls-tree','-r','-z',commit],2097152).toString('utf8'));sourceInventory=tree.inventory;}
+  catch{sourceInventory={status:'unresolved-tree',reason:'Tree unavailable or above bounded read limit'};}
+  let size;try{size=Number(git(dir,['cat-file','-s',commit+':TEACHME.json']).toString().trim());}catch{return {status:'missing-or-unreadable-descriptor',commit,sourceInventory,readiness:'not-tested',authority:'none'};}
   if(!Number.isInteger(size)||size<1||size>65536)throw Error('Descriptor size limit');
   const bytes=git(dir,['show',commit+':TEACHME.json']);
   if(bytes.length!==size)throw Error('Descriptor length mismatch');
   const descriptor=validate(JSON.parse(bytes.toString('utf8')),repository);
   const references=[descriptor.useme,...descriptor.capabilities.map(c=>c.source)];
   const missingReferences=references.filter(ref=>{try{return git(dir,['cat-file','-t',commit+':'+ref]).toString().trim()!=='blob';}catch{return true;}});
-  return {status:'described',commit,sha256:createHash('sha256').update(bytes).digest('hex'),descriptor,missingReferences,readiness:'not-tested',authority:'none'};
+  const capabilityEvidence=descriptor.capabilities.map(cap=>{
+   const file=tree?.files.get(cap.source);
+   return {id:cap.id,declaredState:cap.state,source:cap.source,sourceBlob:file?.blob??null,observation:file?(file.kind==='documentation'?'documentation-only':file.kind==='source-candidate'?'source-file-present':'non-source-file-present'):'source-unresolved',behaviorVerified:false,readiness:'not-tested'};
+  });
+  return {status:'described',commit,sha256:createHash('sha256').update(bytes).digest('hex'),descriptor,missingReferences,sourceInventory,capabilityEvidence,readiness:'not-tested',authority:'none'};
  };
 }
 if(require.main===module){try{
@@ -54,4 +80,4 @@ if(require.main===module){try{
  if(seeds.some(n=>!/^the-static-collective\/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(n)))throw Error('Invalid seed');
  console.log(JSON.stringify(learn(seeds,localReader(root)),null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}}
-module.exports={validate,learn,localReader};
+module.exports={validate,learn,localReader,inspectTree};
