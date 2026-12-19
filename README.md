@@ -17,3 +17,7 @@ Principles:
 An executable CANON FIELD 001 candidate will be developed on a branch and reviewed by pull request. This bootstrap does not itself admit any code, alter any other repository, or create an owner trust anchor. 
 
 The owner decides which signed histories and versions are canon for each scope.
+
+## USEME / TEACHME — discovery pilot
+
+See [USEME](USEME.md) and [TEACHME.json](TEACHME.json). The local, on-demand atlas learns committed capability descriptors and neighboring relationships without selecting canon or invoking foreign code.
